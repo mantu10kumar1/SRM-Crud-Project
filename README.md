@@ -37,3 +37,11 @@ A clean, light-weight, and fully functional User Management application built us
 Spin up your local MySQL CLI or Workbench instance and initialize a schema workspace:
 ```sql
 CREATE DATABASE auth_db;
+
+
+2. Backend BootstrappingNavigate to src/main/resources/application.properties and synchronize your MySQL credentials:Propertiesspring.datasource.username=root
+spring.datasource.password=YOUR_MYSQL_PASSWORD_HERE
+Compile and start up your backend instance using Maven or your favorite IDE:Bashmvn spring-boot:run
+The Tomcat engine will cleanly boot on default port 8080.3. Frontend OrchestrationOpen your terminal inside the frontend wrapper directory and install project modules before initializing Vite:Bashnpm install
+npm run dev
+The React instance will expose a developer tunnel at http://localhost:5173.🛣️ API Endpoints IndexMethodEndpointDescriptionPayload (JSON)POST/api/usersCreates a fresh user record{ "username": "mantu", "email": "mantu@test.com", "password": "123" }GET/api/usersFetches all records from databaseNoneGET/api/users/{id}Fetches a single record using IDNonePUT/api/users/{id}Updates existing properties of a user{ "username": "mantu_dev", "email": "mantu_new@test.com" }DELETE/api/users/{id}Removes a row completely from the system
